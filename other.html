@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Other Items</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f5f7fa;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: #4a6cf7;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    background: white;
+    color: #4a6cf7;
+}
+/* WRAPPER */
+.wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+.box {
+    max-width: 700px;
+    width: 100%;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* ITEMS */
+.option {
+    padding: 12px;
+    margin: 8px 0;
+    background: #f1f3f6;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #e0e7ff;
+}
+
+.option.active {
+    background: #4a6cf7;
+    color: white;
+}
+
+/* FORM */
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #4a6cf7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+@media (max-width: 600px) {
+
+    .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .card img {
+        height: 100px;
+    }
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>FindersHub</h2>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="los.html">Submit Lost Items</a>
+        <a href="found.html">Submit Found Items</a>
+        <a href="other.html">Other Items</a>
+    </div>
+</div>
+
+<div class="wrapper">
+<div class="box">
+
+<h2>Select Your Items</h2>
+
+<div class="option" onclick="selectItem('ATM Card', this)">🏧 ATM Card</div>
+<div class="option" onclick="selectItem('Anklet', this)">🦶 Anklet</div>
+<div class="option" onclick="selectItem('Bag', this)">🎒 Bag</div>
+<div class="option" onclick="selectItem('Bluetooth', this)">ᛒ Bluetooth</div>
+<div class="option" onclick="selectItem('Books', this)">📚 Books</div>
+<div class="option" onclick="selectItem('Bracelet', this)">📿 Bracelet</div>
+<div class="option" onclick="selectItem('Charger', this)">🔌 Charger</div>
+<div class="option" onclick="selectItem('Camera', this)">📷 Camera</div>
+<div class="option" onclick="selectItem('Credit Cards', this)">💰 Credit Cards</div>
+<div class="option" onclick="selectItem('Documents', this)">📄 Documents</div>
+<div class="option" onclick="selectItem('Electronics', this)">📱 Electronics</div>
+<div class="option" onclick="selectItem('Flash Drive', this)">💾 Flash Drive</div>
+<div class="option" onclick="selectItem('Fitness Band', this)">💪 Fitness Band</div>
+<div class="option" onclick="selectItem('Glasses', this)">👓 Glasses</div>
+<div class="option" onclick="selectItem('Handbag', this)">👜 Handbag</div>
+<div class="option" onclick="selectItem('Headphones', this)">🎧 Headphones</div>
+<div class="option" onclick="selectItem('ID Card', this)">💳 ID Card</div>
+<div class="option" onclick="selectItem('iPhone', this)">📱 iPhone</div>
+<div class="option" onclick="selectItem('Jacket', this)">🧥 Jacket</div>
+<div class="option" onclick="selectItem('Jewelry', this)">💎 Jewelry</div>
+<div class="option" onclick="selectItem('Keys', this)">🔑 Keys</div>
+<div class="option" onclick="selectItem('Laptop', this)">💻 Laptop</div>
+<div class="option" onclick="selectItem('Money', this)">💵 Money</div>
+<div class="option" onclick="selectItem('Watch', this)">⌚ Watch</div>
+
+<!-- BUTTON -->
+<div style="margin-top:20px;">
+    <button onclick="goToAddPage()">
+        Didn’t find your item? Add it here
+    </button>
+</div>
+
+<!-- FORM -->
+<div id="itemForm" style="display:none; margin-top:20px;">
+    <h3>Item Details</h3>
+
+    <input type="text" id="itemTitle" placeholder="Item Title">
+    <textarea placeholder="Description"></textarea>
+    <input type="text" placeholder="Contact">
+    <button type="button" onclick="submitForm()">Submit</button>
+</div>
+
+</div>
+</div>
+
+<div style="text-align:center; margin:40px 0;">
+    <a href="index.html" style="
+        padding:10px 20px;
+        background:#4a6cf7;
+        color:white;
+        text-decoration:none;
+        border-radius:8px;
+        font-weight:bold;
+        display:inline-block;
+    ">
+        ⬅ BACK TO HOME
+    </a>
+</div>
+
+<script>
+function selectItem(name, element) {
+    let allOptions = document.querySelectorAll(".option");
+    allOptions.forEach(opt => opt.classList.remove("active"));
+
+    element.classList.add("active");
+
+    document.getElementById("itemTitle").value = name;
+    document.getElementById("itemForm").style.display = "block";
+}
+
+function goToAddPage() {
+    window.location.href = "add-item.html";
+}
+
+function submitForm() {
+    let popup = document.createElement("div");
+    popup.innerHTML = "✔ Submitted Successfully";
+
+    popup.style.position = "fixed";
+    popup.style.top = "50%";
+    popup.style.left = "50%";
+    popup.style.transform = "translate(-50%, -50%)";
+    popup.style.background = "#28a745";
+    popup.style.color = "white";
+    popup.style.padding = "20px 30px";
+    popup.style.borderRadius = "10px";
+    popup.style.fontWeight = "bold";
+
+    document.body.appendChild(popup);
+
+    setTimeout(() => popup.remove(), 2000);
+}
+</script>
+
+</body>
+</html>

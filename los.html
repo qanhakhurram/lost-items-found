@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submit Lost Item</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #4a6cf7;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.nav-links a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+/* WRAPPER */
+.wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+/* FORM BOX */
+.box {
+    max-width: 500px;
+    width: 100%;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* INPUT FIELDS */
+.box h2 {
+    margin-bottom: 20px;
+}
+
+.box select,
+.box input,
+.box textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+/* TEXTAREA */
+.box textarea {
+    height: 120px;
+    resize: none;
+}
+
+/* BUTTON */
+.box button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #4a6cf7;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.box button:hover {
+    background: #3657d6;
+}
+.nav-links {
+    display: flex;
+}
+
+.nav-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    margin-top: 10px;
+}
+.nav-links a:hover {
+    background: white;
+    color: #4a6cf7;
+}
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction: column;
+        align-items: flex-start;
+        gap:10px;
+    }
+
+    .nav-links{
+        flex-wrap: wrap;
+        gap:10px;
+    }
+
+}
+@media(max-width:600px){
+
+    .box{
+        padding:20px;
+    }
+
+}
+@media (max-width: 600px) {
+
+    .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .card img {
+        height: 100px;
+    }
+
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>FindersHub</h2>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="los.html">Submit Lost Items</a>
+        <a href="found.html">Submit Found Items</a>
+    </div>
+</div>
+
+<!-- FORM -->
+<div class="wrapper">
+
+    <div class="box">
+        <h2>Submit Lost Item</h2>
+
+        <!-- CATEGORY -->
+        <select>
+            <option>Phone</option>
+            <option>Earbuds</option>
+            <option>Gold Chain</option>
+            <option>Wallet</option>
+            <option>Money</option>
+            <option>Other</option>
+        </select>
+
+        <!-- IMAGE -->
+        <input type="file">
+
+        <!-- TITLE -->
+        <input type="text" placeholder="Item Title">
+
+        <!-- DESCRIPTION -->
+        <textarea placeholder="Describe your lost item..."></textarea>
+
+        <!-- CONTACT -->
+        <input type="text" placeholder="Your Contact Number">
+
+        <button type="button" onclick="submitForm()">Submit</button>
+    </div>
+
+</div>
+<div style="text-align:center; margin:40px 0;">
+    <a href="index.html" style="
+        padding:10px 20px;
+        background:#4a6cf7;
+        color:white;
+        text-decoration:none;
+        border-radius:8px;
+        font-weight:bold;
+        display:inline-block;
+    ">
+        ⬅ BACK TO HOME
+    </a>
+</div>
+<script>
+    let isLoggedIn = true;
+let isLoggedIn = false;
+
+function submitForm() {
+
+    if(!isLoggedIn) {
+        let popup = document.createElement("div");
+        popup.innerHTML = "⚠ Please Login First";
+
+        popup.style.position = "fixed";
+        popup.style.top = "50%";
+        popup.style.left = "50%";
+        popup.style.transform = "translate(-50%, -50%)";
+        popup.style.background = "#dc3545";
+        popup.style.color = "white";
+        popup.style.padding = "20px 30px";
+        popup.style.borderRadius = "10px";
+        popup.style.fontWeight = "bold";
+
+        document.body.appendChild(popup);
+
+        setTimeout(() => popup.remove(), 2000);
+        return;
+    }
+
+    let popup = document.createElement("div");
+    popup.innerHTML = "✔ Submitted Successfully";
+
+    popup.style.position = "fixed";
+    popup.style.top = "50%";
+    popup.style.left = "50%";
+    popup.style.transform = "translate(-50%, -50%)";
+    popup.style.background = "#28a745";
+    popup.style.color = "white";
+    popup.style.padding = "20px 30px";
+    popup.style.borderRadius = "10px";
+    popup.style.fontWeight = "bold";
+
+    document.body.appendChild(popup);
+
+    setTimeout(() => popup.remove(), 2000);
+
+    let inputs = document.querySelectorAll("input, textarea, select");
+    inputs.forEach(el => el.value = "");
+}
+</script>
+</body>
+</html>
